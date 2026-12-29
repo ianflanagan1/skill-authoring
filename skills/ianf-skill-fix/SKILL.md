@@ -1,6 +1,6 @@
 ---
 name: ianf-skill-fix
-description: Fix a skill from the problems logged by /ianf-skill-log-problem. Finds the skill's source, pins each problem down as a failing behaviour test, changes the skill, and shows the before and after for review. Never commits.
+description: Fix a skill from the problems logged by /ianf-skill-log-problem. Finds the skill's source, pins each problem down as a failing behaviour test, changes the skill, and commits it in a worktree slot, listing the commits for review. Never lands them.
 argument-hint: [skill name] [path to its source]
 disable-model-invocation: true
 model: opus
@@ -13,7 +13,7 @@ allowed-tools: Bash(sh *scripts/list-logs.sh*), Read(~/.local/state/claude-skill
 
 # Fix a skill
 
-Turn logged problems with a skill into tested changes to its source, for the user to review and commit.
+Turn logged problems with a skill into tested, committed changes to its source, for the user to review before they land.
 
 ## Gather (`/ianf-skill-fix $ARGUMENTS`)
 
@@ -32,7 +32,7 @@ Problem logs in `~/.local/state/claude-skills/ianf-skill-log-problem/`, with the
 1. Look for the installed skill, first match wins: `.claude/skills/<name>` in the current project, `~/.claude/skills/<name>`, then plugin installs (`find ~/.claude/plugins -type d -path '*/skills/<name>'`).
 2. Resolve symlinks (`cd -P <dir> && pwd`) and find its repository (`git -C <dir> rev-parse --show-toplevel`).
 3. If the skill is a plugin install under `~/.claude/plugins`, it is a copy: don't edit it. Use the path from `$ARGUMENTS` if it gave one. Otherwise read `repository` from its `plugin.json`, reply `⚠️ <name> is installed as a plugin, a copy that can't be fixed in place.`, end with `👉 Run /ianf-skill-fix <name> <path to a local clone of <repository>>.`, and stop.
-4. Note any uncommitted changes in that repository (`git status --short`). Leave them alone, and keep your changes separate from them.
+4. Where that repository has a `.config/agent-worktrees.toml` or `agent-worktrees.toml`, take a slot of it by following steps 1 to 4 of the `ianf-slot` skill from there, and make every change below in the slot. Never land or release it: the user reviews first. Otherwise work in the repository itself: note any uncommitted changes (`git status --short`), leave them alone, and commit only your own.
 5. Find how the repository runs its tests and lint: README, `CLAUDE.md`, `devbox.json` scripts, `Makefile`, `package.json`. Run the tests once before changing anything, so you know what already fails.
 
 ## Fix each entry
@@ -59,16 +59,22 @@ Never weaken, skip or delete a test to make a change pass.
 3. If the repository has evals or scenario tests for its skills, add a case for the situation. Otherwise show, in the report, how the new wording leads to the right action.
 4. If the fix is a deterministic procedure, prefer moving it into a script with tests over adding prose.
 
+## Commit
+
+Commit each fix by itself once the tests and lint pass, with its test. One commit may cover several entries only where one change fixes them all. Never skip a git hook.
+
 ## Mark entries
 
 Add a line under each entry you handled:
 
 ```
-- status: <fixed (uncommitted) | not the skill: <reason> | can't reproduce> <YYYY-MM-DD>
+- status: <fixed in <commit> | not the skill: <reason> | can't reproduce> <YYYY-MM-DD>
 ```
 
 ## Report
 
-For each entry: the problem in one line, its class, and for fixes the behaviour now asserted, the test result before (failing, with its message) and after (passing), and the files changed. Then the full test and lint result, and `git diff --stat` for the source repository.
+For each entry: the problem in one line, its class, and for fixes the behaviour now asserted, the test result before (failing, with its message) and after (passing), and its commit. Then the full test and lint result.
 
-End by telling the user the changes are uncommitted in `<repository>`, for review and `/ianf-commit` there. Don't commit, push or edit anything outside that repository and the log.
+Then list the commits to review, one line each, `<hash> <subject>`, and the command that shows them: `git -C <slot or repository> log --patch --reverse <base>..HEAD`, where `<base>` is the commit you started from.
+
+When you worked in a slot, end with `👉 Reply "land it" once you've reviewed them: it lands the commits from <slot> and frees it.` Don't push, or edit anything outside that repository and the log.

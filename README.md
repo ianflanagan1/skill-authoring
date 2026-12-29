@@ -17,13 +17,13 @@ Anything the hook can't parse passes, so a broken hook never blocks work. It run
 
 ## Creating skills
 
-Run `/ianf-skill-new <what the skill should do>`. It reads the conventions before planning, agrees the name, description, invocation and repository with you, writes the skill (test-first where it has scripts), links it into `~/.claude/skills/` and puts the install steps in the repository's README. It publishes to GitHub only when asked, and never commits. It runs only when you type it, so it never competes with skill-creator for a request.
+Run `/ianf-skill-new <what the skill should do>`. It reads the conventions before planning, agrees the name, description, invocation and repository with you, writes the skill (test-first where it has scripts), links it into `~/.claude/skills/` and puts the install steps in the repository's README. It commits the skill and lists the commits for you to review. In an existing repository on the worktree pool, it works in a slot, and lands and links the skill once you agree. It publishes to GitHub only when asked. It runs only when you type it, so it never competes with skill-creator for a request.
 
 ## Fixing skills from logged problems
 
 1. **The problem is logged.** When any skill goes wrong (one of its scripts fails, an instruction can't be followed, Claude has to work around it, or you correct its result), Claude runs `/ianf-skill-log-problem`, which appends an entry, stamped with the date and time, to `~/.local/state/claude-skills/ianf-skill-log-problem/<skill>.md`, and ends the run with a line starting 🐞 that says where. Claude can invoke it itself, and its description names those moments; one line in your global `CLAUDE.md` makes it reliable mid-task. Skills don't need to mention it. You can also run `/ianf-skill-log-problem <skill> <what went wrong>` yourself when you notice a problem.
 2. **You run `/ianf-skill-fix <skill>`.** It finds the skill's source (following symlinks to its repository) and works through the open entries. For a script problem it states the behaviour the script should have, writes or strengthens a test for that behaviour, confirms the test fails, and changes the script until the whole suite passes. For an instruction problem it makes the smallest wording change and explains why it works.
-3. **You review and commit.** It marks each entry in the log and reports the before and after. It never commits; the changes are left in the skill's repository for you.
+3. **You review the commits.** It marks each entry in the log, reports the before and after, and lists its commits. In a repository on the worktree pool they are in a slot, and land when you reply "land it".
 
 ## Log entry format
 

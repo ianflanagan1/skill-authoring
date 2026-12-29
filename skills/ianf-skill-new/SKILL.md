@@ -1,6 +1,6 @@
 ---
 name: ianf-skill-new
-description: Create a Claude Code skill to the user's conventions, in its own repository under ~/projects/claude or an existing one, test-first where it has scripts, linked into ~/.claude/skills with its install steps in the README. Optionally publishes the repository to GitHub. Never commits.
+description: Create a Claude Code skill to the user's conventions, in its own repository under ~/projects/claude or an existing one, test-first where it has scripts, linked into ~/.claude/skills with its install steps in the README. Commits it, listing the commits for review; in an existing repository on the worktree pool, they land only once the user agrees. Optionally publishes the repository to GitHub.
 argument-hint: <what the skill should do>
 disable-model-invocation: true
 model: inherit
@@ -9,7 +9,7 @@ allowed-tools: Bash(ls ~/projects/claude), Bash(git init:*), Bash(ln -s:*), Bash
 
 # Create a skill
 
-Build one skill for `$ARGUMENTS`, from the first idea to a linked, working install, for the user to review and commit.
+Build one skill for `$ARGUMENTS`, from the first idea to a linked, working install, committed for the user to review.
 
 ## 1. Read the conventions
 
@@ -29,7 +29,7 @@ If `~/.claude/skills/ianf-<name>` or the skill's folder already exists, reply `�
 
 ## 3. Lay out the repository
 
-For a new repository, `git init` it in `~/projects/claude/<repo>/` and copy the shape of `~/projects/claude/skill-authoring`: an MIT `LICENSE` in the user's name and year, a `README.md`, and, when the skill has scripts, a `devbox.json` that pins the tools, `go-task` among them, and a `Taskfile.yml` with `test` and `lint` tasks. For an existing repository, follow what it already does, and note any uncommitted changes in it so yours stay separate.
+For a new repository, `git init` it in `~/projects/claude/<repo>/` and copy the shape of `~/projects/claude/skill-authoring`: an MIT `LICENSE` in the user's name and year, a `README.md`, and, when the skill has scripts, a `devbox.json` that pins the tools, `go-task` among them, and a `Taskfile.yml` with `test` and `lint` tasks. For an existing repository, follow what it already does. Where it has a `.config/agent-worktrees.toml` or `agent-worktrees.toml`, take a slot of it by following steps 1 to 4 of the `ianf-slot` skill from there, and write everything in the slot. Otherwise note any uncommitted changes in it, so yours stay separate.
 
 ## 4. Write it, test-first where there are scripts
 
@@ -43,15 +43,21 @@ Run the repository's tests and lint until both pass. If they still fail and you 
 
 ## 5. Install
 
-1. Link the skill as the conventions' Installing section says.
+1. Link the skill as the conventions' Installing section says. The link names the repository's own checkout, so for a skill written in a slot, make it only once the skill has landed.
 2. Add an Install section to the README with the same `ln -s` line, plus any hook or settings entry the skill needs, so it can be installed on another machine.
 3. If the skill needs a change to `~/.claude/settings.json` (a hook, a permission, an `additionalDirectories` entry), show the user the change and make it only once they agree.
 
-## 6. Publish
+## 6. Commit
+
+Commit the skill, its tests and its README section together once the tests and lint pass. Never skip a git hook, and commit only your own changes.
+
+For a skill written in a slot, stop here for the user's review: give the Report below, and end it with `👉 Reply "land it" once you've reviewed them: it lands the commits from <slot>, frees it and links the skill.` When they agree, follow steps 5 and 6 of the `ianf-slot` skill, link the skill, and go on to Publish.
+
+## 7. Publish
 
 Only if the user asked to publish. Otherwise stop here and offer it.
 
-Publishing needs at least one commit; if there is none, stop and ask the user to commit first. Then run `github publish <dir>`, and add the topics with `github edit <repo> --add-topic claude-code --add-topic claude-skills`. If the description `github view <repo>` prints doesn't say it is a Claude Code skill, propose one and set it with `github edit <repo> --description "<text>"` once the user agrees. Use the `github` tool for every GitHub step, never `gh` directly.
+Run `github publish <dir>`, and add the topics with `github edit <repo> --add-topic claude-code --add-topic claude-skills`. If the description `github view <repo>` prints doesn't say it is a Claude Code skill, propose one and set it with `github edit <repo> --description "<text>"` once the user agrees. Use the `github` tool for every GitHub step, never `gh` directly.
 
 If a publish command fails, reply `❌ Publish failed.` as the conventions describe. The skill itself is still created and linked; say so.
 
@@ -59,9 +65,8 @@ If a publish command fails, reply `❌ Publish failed.` as the conventions descr
 
 Start with `✅ Created ianf-<name>.`, and on the next line the skill's `🤖 Agents can invoke this.` or `🔒 Agents cannot invoke this.` line with its one-line reason. Then give:
 
-- the skill's folder and its link in `~/.claude/skills/`;
+- the skill's folder and its link in `~/.claude/skills/`, or that it's linked once it lands;
 - the behaviours tested, and the test and lint result;
 - the GitHub URL, if published;
-- what's left for the user: reviewing and committing (`/ianf-commit` in the repository), and publishing if they haven't.
-
-Don't commit. Leave the changes in the repository for review.
+- the commits to review, one line each, `<hash> <subject>`, and the command that shows them: `git -C <slot or repository> log --patch --reverse`, with `<base>..HEAD` in an existing repository, where `<base>` is the commit you started from;
+- what's left for the user: reviewing them, and publishing if they haven't.
