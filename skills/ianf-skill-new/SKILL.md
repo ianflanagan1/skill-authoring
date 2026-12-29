@@ -29,7 +29,7 @@ If `~/.claude/skills/ianf-<name>` or the skill's folder already exists, reply `â
 
 ## 3. Lay out the repository
 
-For a new repository, `git init` it in `~/projects/claude/<repo>/` and copy the shape of `~/projects/claude/skill-authoring`: an MIT `LICENSE` in the user's name and year, a `README.md`, and, when the skill has scripts, a `devbox.json` that pins the tools, `go-task` among them, and a `Taskfile.yml` with `test` and `lint` tasks. For an existing repository, follow what it already does. Where it has a `.config/agent-worktrees.toml` or `agent-worktrees.toml`, take a slot of it by following steps 1 to 4 of the `ianf-slot` skill from there, and write everything in the slot. Otherwise note any uncommitted changes in it, so yours stay separate.
+For a new repository, `git init` it in `~/projects/claude/<repo>/` and copy the shape of `~/projects/claude/skill-authoring`: an MIT `LICENSE` in the user's name and year, a `README.md`, and, when the skill has scripts, a `devbox.json` that pins the tools, `go-task` among them, and a `Taskfile.yml` with `test` and `lint` tasks. For an existing repository, follow what it already does. Where it has a `.config/pool-worktrees.toml` or `pool-worktrees.toml`, take a slot of it by following steps 1 to 4 of the `ianf-slot` skill from there, and write everything in the slot. Otherwise note any uncommitted changes in it, so yours stay separate.
 
 ## 4. Write it, test-first where there are scripts
 
