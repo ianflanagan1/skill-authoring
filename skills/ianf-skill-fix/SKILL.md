@@ -1,6 +1,6 @@
 ---
 name: ianf-skill-fix
-description: Fix a skill from the problems logged by /ianf-skill-log-problem. Finds the skill's source, pins each problem down as a failing behaviour test, changes the skill, and commits it in a worktree slot, listing the commits for review. Never lands them.
+description: Fix a skill from the problems logged by /ianf-skill-log-problem. Finds the skill's source, pins each problem down as a failing behaviour test, changes the skill, and commits it in a pool worktree, listing the commits for review. Never lands them.
 argument-hint: [skill name] [path to its source]
 disable-model-invocation: true
 model: opus
@@ -32,7 +32,7 @@ Problem logs in `~/.local/state/claude-skills/ianf-skill-log-problem/`, with the
 1. Look for the installed skill, first match wins: `.claude/skills/<name>` in the current project, `~/.claude/skills/<name>`, then plugin installs (`find ~/.claude/plugins -type d -path '*/skills/<name>'`).
 2. Resolve symlinks (`cd -P <dir> && pwd`) and find its repository (`git -C <dir> rev-parse --show-toplevel`).
 3. If the skill is a plugin install under `~/.claude/plugins`, it is a copy: don't edit it. Use the path from `$ARGUMENTS` if it gave one. Otherwise read `repository` from its `plugin.json`, reply `⚠️ <name> is installed as a plugin, a copy that can't be fixed in place.`, end with `👉 Run /ianf-skill-fix <name> <path to a local clone of <repository>>.`, and stop.
-4. Where that repository has a `.config/pool-worktrees.toml` or `pool-worktrees.toml`, take a slot of it by following steps 1 to 4 of the `ianf-slot` skill from there, and make every change below in the slot. Never land or release it: the user reviews first. Otherwise work in the repository itself: note any uncommitted changes (`git status --short`), leave them alone, and commit only your own.
+4. Where that repository has a `.config/pool-worktrees.toml` or `pool-worktrees.toml`, take a pool worktree of it by following steps 1 to 4 of the `ianf-use-pool-worktree` skill from there, and make every change below in the pool worktree. Never land or release it: the user reviews first. Otherwise work in the repository itself: note any uncommitted changes (`git status --short`), leave them alone, and commit only your own.
 5. Find how the repository runs its tests and lint: README, `CLAUDE.md`, `devbox.json` scripts, `Makefile`, `package.json`. Run the tests once before changing anything, so you know what already fails.
 
 ## Fix each entry
@@ -75,6 +75,6 @@ Add a line under each entry you handled:
 
 For each entry: the problem in one line, its class, and for fixes the behaviour now asserted, the test result before (failing, with its message) and after (passing), and its commit. Then the full test and lint result.
 
-Then list the commits to review, one line each, `<hash> <subject>`, and the command that shows them: `git -C <slot or repository> log --patch --reverse <base>..HEAD`, where `<base>` is the commit you started from.
+Then list the commits to review, one line each, `<hash> <subject>`, and the command that shows them: `git -C <pool worktree or repository> log --patch --reverse <base>..HEAD`, where `<base>` is the commit you started from.
 
-When you worked in a slot, end with `👉 Reply "land it" once you've reviewed them: it lands the commits from <slot> and frees it.` Don't push, or edit anything outside that repository and the log.
+When you worked in a pool worktree, end with `👉 Reply "land it" once you've reviewed them: it lands the commits from <pool worktree> and frees it.` Don't push, or edit anything outside that repository and the log.

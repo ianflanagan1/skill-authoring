@@ -29,7 +29,7 @@ If `~/.claude/skills/ianf-<name>` or the skill's folder already exists, reply `�
 
 ## 3. Lay out the repository
 
-For a new repository, `git init` it in `~/projects/claude/<repo>/` and copy the shape of `~/projects/claude/skill-authoring`: an MIT `LICENSE` in the user's name and year, a `README.md`, and, when the skill has scripts, a `devbox.json` that pins the tools, `go-task` among them, and a `Taskfile.yml` with `test` and `lint` tasks. For an existing repository, follow what it already does. Where it has a `.config/pool-worktrees.toml` or `pool-worktrees.toml`, take a slot of it by following steps 1 to 4 of the `ianf-slot` skill from there, and write everything in the slot. Otherwise note any uncommitted changes in it, so yours stay separate.
+For a new repository, `git init` it in `~/projects/claude/<repo>/` and copy the shape of `~/projects/claude/skill-authoring`: an MIT `LICENSE` in the user's name and year, a `README.md`, and, when the skill has scripts, a `devbox.json` that pins the tools, `go-task` among them, and a `Taskfile.yml` with `test` and `lint` tasks. For an existing repository, follow what it already does. Where it has a `.config/pool-worktrees.toml` or `pool-worktrees.toml`, take a pool worktree of it by following steps 1 to 4 of the `ianf-use-pool-worktree` skill from there, and write everything in the pool worktree. Otherwise note any uncommitted changes in it, so yours stay separate.
 
 ## 4. Write it, test-first where there are scripts
 
@@ -43,7 +43,7 @@ Run the repository's tests and lint until both pass. If they still fail and you 
 
 ## 5. Install
 
-1. Link the skill as the conventions' Installing section says. The link names the repository's own checkout, so for a skill written in a slot, make it only once the skill has landed.
+1. Link the skill as the conventions' Installing section says. The link names the repository's own checkout, so for a skill written in a pool worktree, make it only once the skill has landed.
 2. Add an Install section to the README with the same `ln -s` line, plus any hook or settings entry the skill needs, so it can be installed on another machine.
 3. If the skill needs a change to `~/.claude/settings.json` (a hook, a permission, an `additionalDirectories` entry), show the user the change and make it only once they agree.
 
@@ -51,7 +51,7 @@ Run the repository's tests and lint until both pass. If they still fail and you 
 
 Commit the skill, its tests and its README section together once the tests and lint pass. Never skip a git hook, and commit only your own changes.
 
-For a skill written in a slot, stop here for the user's review: give the Report below, and end it with `👉 Reply "land it" once you've reviewed them: it lands the commits from <slot>, frees it and links the skill.` When they agree, follow steps 5 and 6 of the `ianf-slot` skill, link the skill, and go on to Publish.
+For a skill written in a pool worktree, stop here for the user's review: give the Report below, and end it with `👉 Reply "land it" once you've reviewed them: it lands the commits from <pool worktree>, frees it and links the skill.` When they agree, follow steps 5 and 6 of the `ianf-use-pool-worktree` skill, link the skill, and go on to Publish.
 
 ## 7. Publish
 
@@ -68,5 +68,5 @@ Start with `✅ Created ianf-<name>.`, and on the next line the skill's `🤖 Ag
 - the skill's folder and its link in `~/.claude/skills/`, or that it's linked once it lands;
 - the behaviours tested, and the test and lint result;
 - the GitHub URL, if published;
-- the commits to review, one line each, `<hash> <subject>`, and the command that shows them: `git -C <slot or repository> log --patch --reverse`, with `<base>..HEAD` in an existing repository, where `<base>` is the commit you started from;
+- the commits to review, one line each, `<hash> <subject>`, and the command that shows them: `git -C <pool worktree or repository> log --patch --reverse`, with `<base>..HEAD` in an existing repository, where `<base>` is the commit you started from;
 - what's left for the user: reviewing them, and publishing if they haven't.
