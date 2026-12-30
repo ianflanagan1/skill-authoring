@@ -83,6 +83,6 @@ devbox run -- task setup   # once after cloning: turn on the git pre-commit hook
 devbox run -- task check   # COUPLED markers, ShellCheck and the shunit2 tests, failing on any problem
 ```
 
-Before each commit the hook runs `task pre-commit`, which runs the same checks in a few seconds. Stage everything first (`git add -A`): the hook refuses a commit that leaves changes unstaged or files untracked. The skills are live from this checkout through the links in `~/.claude/skills`, so the hook is what keeps a broken script out of every session.
+Before each commit the hook runs `task pre-commit`, which runs the same checks in a few seconds. Stage everything first (`git add -A`): the hook refuses a commit that leaves changes unstaged or files untracked. The skills are live from the main worktree through the links in `~/.claude/skills`, so the hook is what keeps a broken script out of every session.
 
-To run parallel Claude Code sessions, each in its own worktree, start each with `task pool:start` from the repository root. That needs the pool-worktrees repository checked out at `~/projects/go/pool-worktrees`; the other tasks work without it.
+To run parallel Claude Code sessions, each in its own worktree, start each with `task pool:start` from the repository root. That needs the pool-worktrees repository cloned at `~/projects/go/pool-worktrees`; the other tasks work without it.

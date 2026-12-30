@@ -1,6 +1,6 @@
 # skill-authoring
 
-Skills for creating skills and for logging and fixing their problems, and the hook that sends Claude to `skill-conventions.md` before it changes a skill. The skills are live from this checkout through links in `~/.claude/skills`, so a broken commit here reaches every session at once.
+Skills for creating skills and for logging and fixing their problems, and the hook that sends Claude to `skill-conventions.md` before it changes a skill. The skills are live from the main worktree through links in `~/.claude/skills`, so a broken commit here reaches every session at once.
 
 ## Checks
 

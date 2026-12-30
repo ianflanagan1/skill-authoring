@@ -43,7 +43,7 @@ Run the repository's tests and lint until both pass. If they still fail and you 
 
 ## 5. Install
 
-1. Link the skill as the conventions' Installing section says. The link names the repository's own checkout, so for a skill written in a pool worktree, make it only once the skill has landed.
+1. Link the skill as the conventions' Installing section says. The link names the repository's main worktree, so for a skill written in a pool worktree, make it only once the skill has landed.
 2. Add an Install section to the README with the same `ln -s` line, plus any hook or settings entry the skill needs, so it can be installed on another machine.
 3. If the skill needs a change to `~/.claude/settings.json` (a hook, a permission, an `additionalDirectories` entry), show the user the change and make it only once they agree.
 
