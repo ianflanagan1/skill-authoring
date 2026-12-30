@@ -1,6 +1,6 @@
 # skill-authoring
 
-Skills for creating skills and for logging and fixing their problems, and `skill-conventions.md`, which the hook in `~/projects/claude/conventions-gate` shows Claude before it changes a skill. The skills are live from the main worktree through links in `~/.claude/skills`, so a broken commit here reaches every session at once.
+Skills for creating skills and for logging and fixing their problems, and `skill-conventions.md`, which the global `CLAUDE.md` tells Claude to read before it changes a skill. The skills are live from the main worktree through links in `~/.claude/skills`, so a broken commit here reaches every session at once.
 
 ## Checks
 

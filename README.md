@@ -6,7 +6,7 @@ Claude Code skills, and the conventions they follow, for keeping skills right: `
 
 `skill-conventions.md` holds how you want skills written, for example the status-line emojis a skill's reply starts with. Edit it to add your own. It sits at the top of the repository, not inside a skill, because everything here that writes or changes skills shares it.
 
-The hook in `~/projects/claude/conventions-gate` puts it in front of Claude before the first skill change in each session. Install that hook too.
+A line in your global `CLAUDE.md` tells Claude to read it before changing a skill; see [Install](#install).
 
 ## Creating skills
 
@@ -44,6 +44,10 @@ done
 Then add to `~/.claude/CLAUDE.md`:
 
 ```markdown
+## Changing guidance
+
+Before changing a skill, use the Read tool on `~/projects/claude/skill-authoring/skill-conventions.md`, unless it is already in context.
+
 ## Skill problems
 
 When a skill goes wrong, run `/ianf-skill-log-problem`.
