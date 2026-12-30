@@ -1,6 +1,6 @@
 # skill-authoring
 
-Skills for creating skills and for logging and fixing their problems, and the hook that sends Claude to `skill-conventions.md` before it changes a skill. The skills are live from the main worktree through links in `~/.claude/skills`, so a broken commit here reaches every session at once.
+Skills for creating skills and for logging and fixing their problems, and `skill-conventions.md`, which the hook in `~/projects/claude/conventions-gate` shows Claude before it changes a skill. The skills are live from the main worktree through links in `~/.claude/skills`, so a broken commit here reaches every session at once.
 
 ## Checks
 
@@ -13,7 +13,7 @@ Run each as `devbox run -- task <name>`:
 | `fix`, `fix:check` | Nothing: the scripts are formatted by hand |
 | `lint` | `coupled`, the COUPLED markers |
 | `analyze` | ShellCheck on every `.sh` file in `skills/` and `tests/` |
-| `test:unit` | The shunit2 tests, or just the test files given after `--`; they also run `scripts/skill-conventions-gate.py` |
+| `test:unit` | The shunit2 tests, or just the test files given after `--` |
 | `test:all` (alias `test`) | `test:unit`; there are no other tests |
 | `pre-commit` | Refuses unless everything is staged, then `fix`, `lint`, `analyze`, `test:unit`, then `git add -A`; the hook and `task pool:land` run it |
 | `check` | `fix:check`, `lint`, `analyze`, `test:all`; for CI |

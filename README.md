@@ -1,19 +1,12 @@
 # skill-authoring
 
-A Claude Code hook and skills for keeping skills right: `/ianf-skill-new` creates skills to your conventions, the hook holds every new and changed skill to them, `/ianf-skill-log-problem` logs a problem with a skill as it happens, and `/ianf-skill-fix` fixes skills from those logs.
+Claude Code skills, and the conventions they follow, for keeping skills right: `/ianf-skill-new` creates skills to your conventions, `/ianf-skill-log-problem` logs a problem with a skill as it happens, and `/ianf-skill-fix` fixes skills from those logs.
 
 ## Skill conventions
 
 `skill-conventions.md` holds how you want skills written, for example the status-line emojis a skill's reply starts with. Edit it to add your own. It sits at the top of the repository, not inside a skill, because everything here that writes or changes skills shares it.
 
-The `PreToolUse` hook (`scripts/skill-conventions-gate.py`) puts it in front of Claude before the first skill change in each session, however the change is made. It refuses that first call with the file's text as the reason; Claude applies it and retries, and the rest of the session's calls pass. The text goes in the reason rather than a path, so Claude needs no permission to read a file outside its project. Nothing is added to prompts that don't touch skills.
-
-A call changes a skill when it is:
-- a Write or Edit on a `SKILL.md` anywhere on disk, or on any file under a directory holding one;
-- the Skill tool invoking skill-creator;
-- a Bash command that names `SKILL.md` and looks like it writes (a redirect, `tee`, `sed -i`, `mv` and so on), not counting the bodies of its heredocs, which are data. This one is a heuristic.
-
-Anything the hook can't parse passes, so a broken hook never blocks work. It runs on the Python 3.13 in this repository's devbox, so run `devbox install` in the clone before adding the hook.
+The hook in `~/projects/claude/conventions-gate` puts it in front of Claude before the first skill change in each session. Install that hook too.
 
 ## Creating skills
 
@@ -47,26 +40,6 @@ for s in ~/projects/claude/skill-authoring/skills/*/; do
     ln -s "${s%/}" ~/.claude/skills/"$(basename "$s")"
 done
 ```
-
-Add the hook to `~/.claude/settings.json`. It runs straight from the clone, so changes to it apply from the next call:
-
-```json
-"hooks": {
-  "PreToolUse": [
-    {
-      "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|Skill",
-      "hooks": [
-        {
-          "type": "command",
-          "command": "\"$HOME/projects/claude/skill-authoring/.devbox/nix/profile/default/bin/python3\" -I \"$HOME/projects/claude/skill-authoring/scripts/skill-conventions-gate.py\""
-        }
-      ]
-    }
-  ]
-}
-```
-
-Point it at the script in the clone rather than a link to it: the script finds the conventions relative to its own path. The command names the devbox's interpreter by path rather than through `devbox run`, which would add its startup time to every tool call.
 
 Then add to `~/.claude/CLAUDE.md`:
 
